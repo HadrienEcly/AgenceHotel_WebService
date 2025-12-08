@@ -1,27 +1,27 @@
 package TPsoap_hadrienclement;
 
-import java.time.LocalDate;
+import javax.xml.datatype.XMLGregorianCalendar;
 
 public class Reservation {
-    private LocalDate dateD;
-    private LocalDate dateF;
+    private XMLGregorianCalendar dateD;
+    private XMLGregorianCalendar dateF;
     private String Client;
 
     //Accesseurs
 
-    public LocalDate getDateD() {
+    public XMLGregorianCalendar getDateD() {
         return dateD;
     }
 
-    public void setDateD(LocalDate dateD) {
+    public void setDateD(XMLGregorianCalendar dateD) {
         this.dateD = dateD;
     }
 
-    public LocalDate getDateF() {
+    public XMLGregorianCalendar getDateF() {
         return dateF;
     }
 
-    public void setDateF(LocalDate dateF) {
+    public void setDateF(XMLGregorianCalendar dateF) {
         this.dateF = dateF;
     }
 
@@ -33,7 +33,7 @@ public class Reservation {
         Client = client;
     }
 
-    public Reservation(LocalDate dateD, LocalDate dateF, String client) {
+    public Reservation(XMLGregorianCalendar dateD, XMLGregorianCalendar dateF, String client) {
         this.dateD = dateD;
         this.dateF = dateF;
         Client = client;

@@ -1,7 +1,7 @@
 package TPsoap_hadrienclement;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
+import javax.xml.datatype.XMLGregorianCalendar;
 
 public class Chambre {
 
@@ -40,10 +40,10 @@ public class Chambre {
     }
 
     //Methodes
-    public boolean isAvailable(LocalDate dateD, LocalDate dateF) {
+    public boolean isAvailable(XMLGregorianCalendar dateD, XMLGregorianCalendar dateF) {
         if (!reservations.isEmpty()){
             for (Reservation r : reservations) {
-                if (!(dateF.isBefore(r.getDateD()) || dateD.isAfter(r.getDateF()))) {
+                if (!(dateF.compare(r.getDateD()) == -1 || dateD.compare(r.getDateF()) == 1)){
                     System.out.println("Reservation de " + r.getClient()+ " aux mêmes dates trouvé, chambre indisponible");
                     return false; // indisponible
                 }
@@ -51,7 +51,7 @@ public class Chambre {
         }
         return true; // disponible
     }
-    public void addReservation(LocalDate dateD, LocalDate dateF, String client){
+    public void addReservation(XMLGregorianCalendar dateD, XMLGregorianCalendar dateF, String client){
         reservations.add(new Reservation(dateD,dateF,client));
     }
 }

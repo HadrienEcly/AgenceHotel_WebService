@@ -4,10 +4,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.GregorianCalendar;
+import java.time.ZoneId;
+import javax.xml.datatype.DatatypeFactory;
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.XMLGregorianCalendar;
 
 public class AgenceUI {
 
@@ -33,8 +37,7 @@ public class AgenceUI {
         this.hotels = agence.getHotels();
         this.agence = agence;
         agenceNameLabel.setText(agence.getNom());
-        frame = new JFrame("Réservation d'hôtel de l'agence "+agence.getNom());
-
+        frame = new JFrame("Réservation d'hôtel de l'agence " + agence.getNom());
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 300);
@@ -42,7 +45,6 @@ public class AgenceUI {
         frame.setLocationRelativeTo(null);
 
         // panneau haut
-
         JPanel top = new JPanel();
         top.add(new JLabel("Ville:"));
         top.add(villeDField);
@@ -76,45 +78,60 @@ public class AgenceUI {
         hotelList.addListSelectionListener(e -> reserveBtn.setEnabled(!hotelList.isSelectionEmpty()));
     }
 
+    // Utilitaire : conversion LocalDate -> XMLGregorianCalendar
+    private XMLGregorianCalendar toXMLGregorianCalendar(LocalDate date) {
+        try {
+            GregorianCalendar gc = GregorianCalendar.from(date.atStartOfDay(ZoneId.systemDefault()));
+            return DatatypeFactory.newInstance().newXMLGregorianCalendar(gc);
+        } catch (DatatypeConfigurationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Conversion texte (DD-MM-YYYY) -> XMLGregorianCalendar
+    private XMLGregorianCalendar parseDateField(JTextField field) throws Exception {
+        LocalDate date = LocalDate.parse(field.getText().trim(), formatter);
+        return toXMLGregorianCalendar(date);
+    }
+
     private void rechercher() {
         listModel.clear();
 
-        if (this.checkDate(dateDField,dateFField)&&this.checkNbrLits(nbrLitsField)) {
+        if (this.checkDate(dateDField, dateFField) && this.checkNbrLits(nbrLitsField)) {
             int nbrLits = Integer.parseInt(nbrLitsField.getText().trim());
-            LocalDate dateF = LocalDate.parse(dateFField.getText().trim(), formatter);
-            LocalDate dateD = LocalDate.parse(dateDField.getText().trim(), formatter);
             String villeStr = villeDField.getText().trim();
             Ville ville = fromStringToVille(villeStr);
 
-            HashMap<Hotel, Boolean> dispoMap = agence.rechercherDispo(ville, nbrLits, dateD, dateF);
+            try {
+                XMLGregorianCalendar dateD = parseDateField(dateDField);
+                XMLGregorianCalendar dateF = parseDateField(dateFField);
 
-            for (Map.Entry<Hotel, Boolean> entry : dispoMap.entrySet()) {
-                Hotel hotelName = entry.getKey();
-                boolean isAvailable = entry.getValue();
+                HashMap<Hotel, Boolean> dispoMap = agence.rechercherDispo(ville, nbrLits, dateD, dateF);
 
-                if (isAvailable) {
-                    listModel.addElement(hotelName);
+                for (Map.Entry<Hotel, Boolean> entry : dispoMap.entrySet()) {
+                    if (entry.getValue()) listModel.addElement(entry.getKey());
                 }
-            }
 
-            if (listModel.isEmpty()) {
-                statusLabel.setText("Aucun hôtel disponible.");
-            } else {
-                statusLabel.setText("Sélectionnez un hôtel !");
+                if (listModel.isEmpty()) {
+                    statusLabel.setText("Aucun hôtel disponible.");
+                } else {
+                    statusLabel.setText("Sélectionnez un hôtel !");
+                }
+
+            } catch (Exception e) {
+                statusLabel.setText("Erreur dans les dates.");
             }
-        }
-        else{
+        } else {
             System.out.println("Recherche impossible.");
         }
     }
 
     private void reserver() {
         try {
-
-            if (this.checkDate(dateDField,dateFField)&&this.checkNbrLits(nbrLitsField)) {
+            if (this.checkDate(dateDField, dateFField) && this.checkNbrLits(nbrLitsField)) {
                 int nbrLits = Integer.parseInt(nbrLitsField.getText().trim());
-                LocalDate dateD = LocalDate.parse(dateDField.getText().trim(), formatter);
-                LocalDate dateF = LocalDate.parse(dateFField.getText().trim(), formatter);
+                XMLGregorianCalendar dateD = parseDateField(dateDField);
+                XMLGregorianCalendar dateF = parseDateField(dateFField);
                 Hotel selectedHotel = hotelList.getSelectedValue();
 
                 if (selectedHotel != null) {
@@ -132,39 +149,37 @@ public class AgenceUI {
         frame.setVisible(true);
     }
 
-    private boolean checkDate(JTextField dateDField,JTextField dateFField){
+    private boolean checkDate(JTextField dateDField, JTextField dateFField) {
         try {
-            LocalDate dateD=LocalDate.parse(dateDField.getText().trim(), formatter);
-            LocalDate dateF=LocalDate.parse(dateFField.getText().trim(), formatter);
-            if (dateD.isAfter(dateF)){
-                throw new Exception("Date de debut postérieure à la date de fin");
+            LocalDate dateD = LocalDate.parse(dateDField.getText().trim(), formatter);
+            LocalDate dateF = LocalDate.parse(dateFField.getText().trim(), formatter);
+            if (dateD.isAfter(dateF)) {
+                throw new Exception("Date de début postérieure à la date de fin");
             }
             return true;
-        }
-        catch(Exception e){
-            System.out.println("Exception en parsant la date :" +e);
+        } catch (Exception e) {
+            System.out.println("Exception en parsant la date :" + e);
             statusLabel.setText("Date invalide.");
             return false;
         }
     }
 
-    private boolean checkNbrLits(JTextField litfield){
-        try{
+    private boolean checkNbrLits(JTextField litfield) {
+        try {
             int nbrLits = Integer.parseInt(litfield.getText().trim());
-
-            if(nbrLits>=1){
+            if (nbrLits >= 1) {
                 return true;
-            }
-            else{
+            } else {
                 statusLabel.setText("Nombre lit invalide. (> 0)");
-                return false;}
-        }
-        catch(Exception e){
-            System.out.println("Exception en parsant la date :" +e);
+                return false;
+            }
+        } catch (Exception e) {
+            System.out.println("Exception en parsant le nombre :" + e);
             statusLabel.setText("Nombre lit invalide.");
             return false;
         }
     }
+
     private Ville fromStringToVille(String value) {
         if (value == null) return null;
 
@@ -175,5 +190,4 @@ public class AgenceUI {
         }
         return null; // ou lancer une exception selon ton besoin
     }
-
 }

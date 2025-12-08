@@ -1,6 +1,7 @@
 package TPsoap_hadrienclement;
 
-import java.time.LocalDate;
+
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -29,7 +30,7 @@ public class Agence {
     }
 
     //Methodes
-    public HashMap<Hotel, Boolean> rechercherDispo(Ville ville, int nbrLits, LocalDate dateD, LocalDate dateF){
+    public HashMap<Hotel, Boolean> rechercherDispo(Ville ville, int nbrLits, XMLGregorianCalendar dateD, XMLGregorianCalendar dateF){
         HashMap<Hotel, Boolean> hotel_avec_dispo = new HashMap<Hotel, Boolean>();
         //Populate hashmap
         for (Hotel hotel : hotels){
@@ -43,7 +44,7 @@ public class Agence {
         return hotel_avec_dispo;
     }
 
-    public boolean reserver(Hotel hotel, int nbrLits, LocalDate dateD, LocalDate dateF, String client) {
+    public boolean reserver(Hotel hotel, int nbrLits, XMLGregorianCalendar dateD, XMLGregorianCalendar dateF, String client) {
         return hotel.reserver(nbrLits,dateD,dateF,client);
     }
 

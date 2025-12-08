@@ -1,10 +1,11 @@
 package TPsoap_hadrienclement;
 
-import javax.ejb.Local;
-import java.time.LocalDate;
+import jakarta.jws.WebService;
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.util.ArrayList;
 
-public class Hotel {
+@WebService(endpointInterface="TPsoap_hadrienclement.ServiceWebHotel")
+public class Hotel implements ServiceWebHotel{
 
     // Attributs
     private String nom;
@@ -46,7 +47,8 @@ public class Hotel {
     }
 
     //Methodes
-    public boolean rechercherDispo(int nbrLits, LocalDate dateD, LocalDate dateF) {
+    @Override
+    public boolean rechercherDispo(int nbrLits, XMLGregorianCalendar dateD, XMLGregorianCalendar dateF) {
         boolean dispo = false;
         int i = 0;
         while (!dispo && i < chambres.size()) {
@@ -59,7 +61,8 @@ public class Hotel {
         return dispo;
     }
 
-    public boolean reserver(int nbrLits, LocalDate dateD, LocalDate dateF, String client){
+    @Override
+    public boolean reserver(int nbrLits, XMLGregorianCalendar dateD, XMLGregorianCalendar dateF, String client){
         boolean success = false;
         int i = 0;
         while (!success && i < chambres.size()) {

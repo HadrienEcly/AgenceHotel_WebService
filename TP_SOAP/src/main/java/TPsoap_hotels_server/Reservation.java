@@ -1,4 +1,4 @@
-package TPsoap_hadrienclement;
+package TPsoap_hotels_server;
 
 import javax.xml.datatype.XMLGregorianCalendar;
 

@@ -1,4 +1,4 @@
-package TPsoap_hadrienclement;
+package TPsoap_hotels_server;
 
 
 import jakarta.jws.WebMethod;
@@ -8,6 +8,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
 
 @WebService
 public interface ServiceWebHotel {
+    @WebMethod
+    String getNom();
+    @WebMethod
+    Ville getLocalisation();
     @WebMethod
     boolean rechercherDispo(int nbrLits, XMLGregorianCalendar dateD, XMLGregorianCalendar dateF);
     @WebMethod

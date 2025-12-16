@@ -87,29 +87,33 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
                 <version>2.6</version>
-
                 <executions>
                     <execution>
-                        <id>generate-ws-client</id>
-                        <goals>
-                            <goal>wsimport</goal>
-                        </goals>
-
+                        <id>generate-hotels-client</id>
+                        <goals><goal>wsimport</goal></goals>
                         <configuration>
                             <wsdlUrls>
                                 <wsdlUrl>http://localhost:8080/IbisMTP_service_web?wsdl</wsdlUrl>
                             </wsdlUrls>
+                            <packageName>client.hotels</packageName>
+                            <sourceDestDir>${project.build.directory}/generated-sources/wsimport-hotels</sourceDestDir>
+                        </configuration>
+                    </execution>
 
-                            <packageName>com.client.soap</packageName>
-
-                            <vmArgs>
-                                <vmArg>-Djavax.xml.accessExternalSchema=all</vmArg>
-                                <vmArg>-Djavax.xml.accessExternalDTD=all</vmArg>
-                            </vmArgs>
+                    <execution>
+                        <id>generate-agence-client</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlUrls>
+                                <wsdlUrl>http://localhost:8090/booking_agence_service_web?wsdl</wsdlUrl>
+                            </wsdlUrls>
+                            <packageName>client.agence</packageName>
+                            <sourceDestDir>${project.build.directory}/generated-sources/wsimport-agence</sourceDestDir>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
+
         </plugins>
 
 

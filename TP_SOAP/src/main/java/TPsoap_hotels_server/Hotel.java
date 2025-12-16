@@ -1,10 +1,10 @@
-package TPsoap_hadrienclement;
+package TPsoap_hotels_server;
 
 import jakarta.jws.WebService;
 import javax.xml.datatype.XMLGregorianCalendar;
 import java.util.ArrayList;
 
-@WebService(endpointInterface="TPsoap_hadrienclement.ServiceWebHotel")
+@WebService(endpointInterface="TPsoap_hotels_server.ServiceWebHotel")
 public class Hotel implements ServiceWebHotel{
 
     // Attributs

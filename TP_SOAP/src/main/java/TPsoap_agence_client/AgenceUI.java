@@ -1,14 +1,16 @@
-package TPsoap_hadrienclement;
+package TPsoap_agence_client;
+
+import client.agence.HotelInfo;
+import client.agence.ServiceWebAgence;
+import client.agence.Ville;
 
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.GregorianCalendar;
+import java.util.*;
 import java.time.ZoneId;
+import java.util.List;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -22,19 +24,17 @@ public class AgenceUI {
     private final JTextField nbrLitsField = new JTextField(3);
     private final JButton searchBtn = new JButton("Rechercher");
     private final JButton reserveBtn = new JButton("Réserver");
-    private final DefaultListModel<Hotel> listModel = new DefaultListModel<>();
-    private final JList<Hotel> hotelList = new JList<>(listModel);
+    private final DefaultListModel<client.agence.HotelInfo> listModel = new DefaultListModel<>();
+    private final JList<client.agence.HotelInfo> hotelList = new JList<>(listModel);
     private final JLabel statusLabel = new JLabel("Entrez les dates (DD-MM-YYYY).");
     private final JLabel agenceNameLabel = new JLabel("");
 
     // Format pour les dates
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-    private List<Hotel> hotels;
-    private Agence agence;
+    private ServiceWebAgence agence;
 
-    public AgenceUI(Agence agence) {
-        this.hotels = agence.getHotels();
+    public AgenceUI(ServiceWebAgence agence) {
         this.agence = agence;
         agenceNameLabel.setText(agence.getNom());
         frame = new JFrame("Réservation d'hôtel de l'agence " + agence.getNom());
@@ -106,10 +106,10 @@ public class AgenceUI {
                 XMLGregorianCalendar dateD = parseDateField(dateDField);
                 XMLGregorianCalendar dateF = parseDateField(dateFField);
 
-                HashMap<Hotel, Boolean> dispoMap = agence.rechercherDispo(ville, nbrLits, dateD, dateF);
+                List<HotelInfo> recherches = agence.rechercherDispoAgence(ville, nbrLits, dateD, dateF);
 
-                for (Map.Entry<Hotel, Boolean> entry : dispoMap.entrySet()) {
-                    if (entry.getValue()) listModel.addElement(entry.getKey());
+                for (HotelInfo hotel : recherches) {
+                    if (hotel.isDisponible()) listModel.addElement(hotel);
                 }
 
                 if (listModel.isEmpty()) {
@@ -132,10 +132,10 @@ public class AgenceUI {
                 int nbrLits = Integer.parseInt(nbrLitsField.getText().trim());
                 XMLGregorianCalendar dateD = parseDateField(dateDField);
                 XMLGregorianCalendar dateF = parseDateField(dateFField);
-                Hotel selectedHotel = hotelList.getSelectedValue();
+                HotelInfo selectedHotel = hotelList.getSelectedValue();
 
                 if (selectedHotel != null) {
-                    selectedHotel.reserver(nbrLits, dateD, dateF, "Hadrien");
+                    agence.reserverAgence(selectedHotel, nbrLits, dateD, dateF, "Hadrien");
                     statusLabel.setText("Réservé à " + selectedHotel.getNom());
                 }
                 rechercher();

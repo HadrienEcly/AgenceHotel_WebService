@@ -1,15 +1,26 @@
+<<<<<<<< HEAD:TP_SOAP/src/main/java/TPsoap_agence_client/AgenceUI.java
 package TPsoap_agence_client;
 
 import client.agence.HotelInfo;
 import client.agence.ServiceWebAgence;
 import client.agence.Ville;
+========
+package TPrest_hadrienclement;
+
+import HadrienClement.hotel_server.metier.Hotel;
+import HadrienClement.hotel_server.metier.Ville;
+>>>>>>>> REST:TP_REST/agence_server/src/main/java/TPrest_hadrienclement/AgenceUI.java
 
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+<<<<<<<< HEAD:TP_SOAP/src/main/java/TPsoap_agence_client/AgenceUI.java
 import java.util.*;
 import java.time.ZoneId;
+========
+import java.util.HashMap;
+>>>>>>>> REST:TP_REST/agence_server/src/main/java/TPrest_hadrienclement/AgenceUI.java
 import java.util.List;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.DatatypeConfigurationException;

@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:TP_SOAP/src/main/java/TPsoap_hotels_server/Chambre.java
 package TPsoap_hotels_server;
+========
+package HadrienClement.hotel_server.metier;
+>>>>>>>> REST:TP_REST/TPrest_client/src/main/java/HadrienClement/hotel_server/metier/Chambre.java
 
 import java.util.ArrayList;
 import javax.xml.datatype.XMLGregorianCalendar;

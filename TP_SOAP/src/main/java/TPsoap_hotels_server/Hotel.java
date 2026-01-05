@@ -1,7 +1,13 @@
+<<<<<<<< HEAD:TP_SOAP/src/main/java/TPsoap_hotels_server/Hotel.java
 package TPsoap_hotels_server;
 
 import jakarta.jws.WebService;
 import javax.xml.datatype.XMLGregorianCalendar;
+========
+package HadrienClement.hotel_server.metier;
+
+import java.time.LocalDate;
+>>>>>>>> REST:TP_REST/TPrest_client/src/main/java/HadrienClement/hotel_server/metier/Hotel.java
 import java.util.ArrayList;
 
 @WebService(endpointInterface="TPsoap_hotels_server.ServiceWebHotel")
